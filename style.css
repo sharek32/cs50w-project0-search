@@ -1,0 +1,183 @@
+:root{
+  --bg: #fff;
+  --text: #202124;
+  --muted: #5f6368;
+  --border: #dadce0;
+  --primary: #1a73e8; /* Google blue */
+  --btn-hover: #174ea6;
+  --radius: 9999px;
+  --shadow: 0 1px 6px rgba(32,33,36,.28);
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0;
+  font: 16px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Top-right links */
+.topbar{
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 18px;
+}
+.topbar a{
+  color: #1a0dab;
+  text-decoration: none;
+  margin-left: 16px;
+  font-size: 14px;
+}
+.topbar a:hover{ text-decoration: underline; }
+
+/* Centered layout */
+.center-wrap{
+  min-height: calc(100vh - 120px);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 28px;
+  padding: 24px;
+}
+
+/* Google-ish logo */
+.logo{
+  font-size: 64px;
+  letter-spacing: -1px;
+  margin: 0;
+  font-weight: 600;
+}
+.logo span:nth-of-type(1){ color: #ea4335; }
+.logo span:nth-of-type(2){ color: #fbbc05; }
+.logo span:nth-of-type(3){ color: #34a853; }
+.logo span:nth-of-type(4){ color: #4285f4; }
+.logo small{
+  font-size: 22px;
+  margin-left: 6px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Search form */
+.search-form{
+  width: min(600px, 92vw);
+}
+.search-input{
+  width: 100%;
+  padding: 14px 46px 14px 46px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  box-shadow: none;
+  transition: box-shadow .2s, border-color .2s;
+  font-size: 16px;
+  background: #fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"><path fill="%235f6368" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L20 21.49 21.49 20zM9.5 14A4.5 4.5 0 1 1 14 9.5 4.505 4.505 0 0 1 9.5 14"/></svg>') no-repeat 16px center;
+}
+.search-input:focus{
+  border-color: #dfe1e5;
+  box-shadow: var(--shadow);
+}
+
+/* Buttons */
+.btn-row{
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.btn{
+  border: 1px solid #f8f9fa;
+  background: #f8f9fa;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn:hover{
+  border-color: var(--border);
+  background: #f1f3f4;
+}
+
+/* Advanced page */
+.advanced-wrap{
+  max-width: 920px;
+  margin: 40px auto;
+  padding: 0 24px 48px;
+}
+.advanced-title{
+  color: #ea4335;
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 24px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+.advanced-form{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.row{
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.row label{
+  font-size: 13px;
+  color: var(--muted);
+}
+.row input[type="text"]{
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 14px;
+}
+.row.actions{
+  grid-template-columns: 280px 1fr;
+  margin-top: 8px;
+}
+.row.actions .btn-primary{
+  justify-self: start; /* Google aligns left on desktop; can switch to end to right-align */
+}
+
+/* Blue primary button (Advanced Search) */
+.btn-primary{
+  background: var(--primary);
+  color: #fff;
+  border: 1px solid var(--primary);
+}
+.btn-primary:hover{
+  background: var(--btn-hover);
+  border-color: var(--btn-hover);
+}
+
+/* Footer */
+.footnote{
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 16px 0 24px;
+}
+
+/* Accessibility helper */
+.sr-only{
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 700px){
+  .row{
+    grid-template-columns: 1fr;
+  }
+  .row.actions{
+    grid-template-columns: 1fr;
+  }
+  .row label{ padding-bottom: 4px; }
+}

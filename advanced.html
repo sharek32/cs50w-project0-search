@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Google Advanced Search (Front-End)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-light">
+  <header class="topbar">
+    <nav>
+      <a href="index.html">Google Search</a>
+    </nav>
+  </header>
+
+  <main class="advanced-wrap">
+    <h2 class="advanced-title">Advanced Search</h2>
+
+    <!-- Advanced search params -->
+    <!-- as_q  : all these words -->
+    <!-- as_epq: exact phrase -->
+    <!-- as_oq : any of these words -->
+    <!-- as_eq : none of these words -->
+    <form action="https://www.google.com/search" method="get" class="advanced-form">
+      <div class="row">
+        <label for="as_q">Find pages with… <strong>all these words:</strong></label>
+        <input id="as_q" name="as_q" type="text" />
+      </div>
+
+      <div class="row">
+        <label for="as_epq">Find pages with… <strong>this exact word or phrase:</strong></label>
+        <input id="as_epq" name="as_epq" type="text" />
+      </div>
+
+      <div class="row">
+        <label for="as_oq">Find pages with… <strong>any of these words:</strong></label>
+        <input id="as_oq" name="as_oq" type="text" />
+      </div>
+
+      <div class="row">
+        <label for="as_eq">Find pages with… <strong>none of these words:</strong></label>
+        <input id="as_eq" name="as_eq" type="text" />
+      </div>
+
+      <div class="row actions">
+        <!-- Blue with white text, left aligned fields, button aligned right like Google -->
+        <input class="btn btn-primary" type="submit" value="Advanced Search" />
+      </div>
+    </form>
+  </main>
+
+  <footer class="footnote">
+    <p>CS50W Project 0 — Search</p>
+  </footer>
+</body>
+</html>
